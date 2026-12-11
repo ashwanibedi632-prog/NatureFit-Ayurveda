@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF8E7"/>
+      <stop offset="1" stop-color="#E4F1D8"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2E7D32"/>
+      <stop offset="1" stop-color="#558B2F"/>
+    </linearGradient>
+    <radialGradient id="lemon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF59D"/>
+      <stop offset="1" stop-color="#FDD835"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1000" cy="315" r="330" fill="#C5E1A5" opacity="0.45"/>
+  <circle cx="1000" cy="315" r="250" fill="#DCEDC8" opacity="0.8"/>
+  <circle cx="90" cy="560" r="120" fill="#FFE0B2" opacity="0.5"/>
+
+  <!-- Text - Hindi Version -->
+  <rect x="70" y="80" width="300" height="44" rx="22" fill="url(#green)"/>
+  <text x="220" y="110" font-family="Georgia, serif" font-size="22" fill="#fff" text-anchor="middle" letter-spacing="1">आयुर्वेदिक देशी नुस्खे</text>
+  <text x="70" y="235" font-family="Georgia, serif" font-weight="bold" font-size="104" fill="#1B5E20">वजन</text>
+  <text x="70" y="335" font-family="Georgia, serif" font-weight="bold" font-size="104" fill="#E65100">घटाना</text>
+  <rect x="72" y="355" width="120" height="6" rx="3" fill="#F9A825"/>
+  <text x="70" y="410" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#33442B">कफ <tspan font-weight="bold" fill="#1B5E20">संतुलित</tspan> करें, विषाक्त <tspan font-weight="bold" fill="#E65100">(आम)</tspan> कम करें</text>
+  <text x="70" y="450" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#33442B">और प्राकृतिक रूप से स्वस्थ वजन घटाएं</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#fff">
+    <rect x="70" y="500" width="130" height="42" rx="21" fill="#F9A825"/><text x="135" y="528" text-anchor="middle">अदरक</text>
+    <rect x="212" y="500" width="130" height="42" rx="21" fill="#558B2F"/><text x="277" y="528" text-anchor="middle">तुलसी</text>
+    <rect x="354" y="500" width="130" height="42" rx="21" fill="#EF6C00"/><text x="419" y="528" text-anchor="middle">हल्दी</text>
+    <rect x="496" y="500" width="130" height="42" rx="21" fill="#2E7D32"/><text x="561" y="528" text-anchor="middle">त्रिफला</text>
+  </g>
+
+  <!-- Illustration: cup of herbal drink -->
+  <g transform="translate(965,330)">
+    <ellipse cx="0" cy="170" rx="190" ry="26" fill="#000" opacity="0.1"/>
+    <!-- saucer -->
+    <ellipse cx="0" cy="150" rx="175" ry="30" fill="#FFFFFF"/>
+    <ellipse cx="0" cy="146" rx="150" ry="22" fill="#F1F8E9"/>
+    <!-- cup -->
+    <path d="M-110 -20 H110 Q110 130 0 140 Q-110 130 -110 -20 Z" fill="#FFFFFF" stroke="#A5D6A7" stroke-width="4"/>
+    <path d="M110 10 Q175 10 165 65 Q155 110 100 105" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+    <path d="M110 10 Q175 10 165 65 Q155 110 100 105" fill="none" stroke="#A5D6A7" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <ellipse cx="0" cy="-20" rx="110" ry="22" fill="#F9D56E"/>
+    <ellipse cx="0" cy="-20" rx="95" ry="16" fill="#FBC02D" opacity="0.75"/>
+    <!-- band -->
+    <path d="M-100 55 Q0 85 100 55" fill="none" stroke="#81C784" stroke-width="10" opacity="0.8"/>
+    <!-- lemon slice -->
+    <g transform="translate(-35,-28)">
+      <circle r="42" fill="#FFFDE7" stroke="#F9A825" stroke-width="6"/>
+      <circle r="34" fill="url(#lemon)"/>
+      <g stroke="#FFF9C4" stroke-width="3">
+        <line x1="0" y1="-34" x2="0" y2="34"/><line x1="-34" y1="0" x2="34" y2="0"/>
+        <line x1="-24" y1="-24" x2="24" y2="24"/><line x1="-24" y1="24" x2="24" y2="-24"/>
+      </g>
+    </g>
+    <!-- tulsi leaves -->
+    <g fill="#43A047">
+      <path d="M40 -40 Q80 -95 125 -60 Q90 -20 40 -40 Z"/>
+      <path d="M60 -40 Q100 -70 122 -60" fill="none" stroke="#C8E6C9" stroke-width="2.5"/>
+      <path d="M20 -45 Q-5 -105 45 -118 Q65 -70 20 -45 Z" fill="#66BB6A"/>
+    </g>
+    <!-- steam -->
+    <g fill="none" stroke="#9E9E9E" stroke-width="5" stroke-linecap="round" opacity="0.45">
+      <path d="M-60 -140 Q-80 -170 -60 -200 Q-40 -230 -60 -255"/>
+      <path d="M0 -150 Q-20 -185 0 -215 Q20 -245 0 -270"/>
+      <path d="M60 -140 Q40 -170 60 -200 Q80 -230 60 -255"/>
+    </g>
+    <!-- ginger root -->
+    <g transform="translate(-175,115) rotate(-12)">
+      <path d="M0 0 Q20 -30 55 -22 Q75 -45 100 -28 Q125 -20 118 5 Q95 25 60 18 Q30 30 0 0 Z" fill="#D7A86E" stroke="#B8864B" stroke-width="3"/>
+      <path d="M20 0 L30 8 M60 -2 L70 6 M90 -8 L98 0" stroke="#B8864B" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiMWQyYzQ1ZS00ZTdhLTRmNzItYmQ0OS1iZWIwYmZhZWY3NjQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFxhqFrYDJ1lCnAkmT4NlR0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozOTcxNjNhOS0yMzM2LTQwZTQtYjk1YS1mYTgwNzYzMDIyZjhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoxo/ao1kNGRe/7nODNoXsqgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgggxMRPeRbqx9S5Qb3ni9DWJkNxij3RPodoxniJgwVv1GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnQhZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaI/62t8qPZYhP/PiQk2RPKQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB1DOjY7p2JefDzZKGPCO6qyvucuNaa5gHqtVyZFDfDoZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRLEZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmIxZDJjNDVlLTRlN2EtNGY3Mi1iZDQ5LWJlYjBiZmFlZjc2NC9jMnBhL3NpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjk3MGYyOWFmLTJmMDItNDU4OS1iMjVjLWZhMmYwNWNlMWIzZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCDExE95FurH1LlBveeL0NYmQ3GKPdE+h2jGeImDBW/UaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKzt1OhkfMlS4w+9uu/HyVOQTFZ/kMFnYG5qPPDfrS2OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnM... (truncated)
+</metadata></svg>
