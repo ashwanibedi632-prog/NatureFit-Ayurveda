@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicines | कायाकल्प</title>
+  <meta name="description" content="आयुर्वेदिक दवाइयाँ — वजन घटाने और बढ़ाने के लिए प्रोडक्ट्स।">
+  <meta property="og:title" content="Medicines | कायाकल्प">
+  <meta property="og:description" content="आयुर्वेदिक दवाइयाँ — वजन घटाने और बढ़ाने के लिए प्रोडक्ट्स।">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kayakalp.example.com/medicines.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231B5E20'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a href="index.html" class="logo">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s0 8 6 10 6-10 6-10"/><path d="M2 12s0 8 6 10 6-10 6-10"/></svg>
+      <span class="hi">कायाकल्प</span><span class="en">Kayakalp</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" data-i18n="common.navHome"></a>
+      <a href="about.html" data-i18n="common.navAbout"></a>
+      <a href="weight-loss.html" data-i18n="common.navWeightLoss"></a>
+      <a href="weight-gain.html" data-i18n="common.navWeightGain"></a>
+      <a href="medicines.html" data-i18n="common.navMedicines"></a>
+      <a href="herbs.html" data-i18n="common.navHerbs"></a>
+      <a href="diet-plans.html" data-i18n="common.navDietPlans"></a>
+      <a href="yoga.html" data-i18n="common.navYoga"></a>
+      <a href="blog.html" data-i18n="common.navBlog"></a>
+      <a href="faq.html" data-i18n="common.navFAQ"></a>
+      <a href="contact.html" data-i18n="common.navContact"></a>
+      <a href="disclaimer.html" data-i18n="common.navDisclaimer"></a>
+    </nav>
+    <button id="langToggle" data-i18n="common.langEn"></button>
+    <a href="book.html" class="btn-book" data-i18n="hero_book">Book Now</a>
+    <button id="navToggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<section class="page-header reveal">
+  <div class="container">
+    <h1 data-i18n="medicines.pageTitle"></h1>
+    <p data-i18n="medicines.pageSubtitle"></p>
+  </div>
+</section>
+
+<section class="section section-coffee reveal" style="background:var(--latte-soft);">
+  <div class="container">
+    <div class="medicine-filters reveal">
+      <button class="medicine-filter-btn active" data-filter="all" data-i18n="medicines.filterAll"></button>
+      <button class="medicine-filter-btn" data-filter="loss" data-i18n="medicines.filterLoss"></button>
+      <button class="medicine-filter-btn" data-filter="gain" data-i18n="medicines.filterGain"></button>
+    </div>
+
+    <div class="medicine-grid" id="medicineGrid">
+      <!-- Weight Loss Products -->
+      <div class="medicine-card reveal medicine-item" data-cat="loss">
+        <div class="medicine-card-img">
+          <img src="https://images.unsplash.com/photo-1589488344333-e72207740e45?w=600&q=80" alt="Triphala Capsules" loading="lazy">
+          <span class="medicine-card-badge" data-i18n="medicines.catLoss"></span>
+        </div>
+        <div class="medicine-card-body">
+          <h3 class="medicine-card-name" data-i18n="medicines.prod1Name"></h3>
+          <p class="medicine-card-name-hi" data-i18n="medicines.prod1NameHi"></p>
+          <p class="medicine-card-desc" data-i18n="medicines.prod1Desc"></p>
+        </div>
+        <div class="medicine-card-footer">
+          <span class="medicine-card-price" data-i18n="medicines.prod1Price"></span>
+          <button class="medicine-card-btn" aria-label="Add to cart">&#128722;</button>
+        </div>
+      </div>
+
+      <div class="medicine-card reveal medicine-item" data-cat="loss">
+        <div class="medicine-card-img">
+          <img src="https://images.unsplash.com/photo-1603421087070-d9f1e76b9676?w=600&q=80" alt="Guggul Tablets" loading="lazy">
+          <span class="medicine-card-badge" data-i18n="medicines.catLoss"></span>
+        </div>
+        <div class="medicine-card-body">
+          <h3 class="medicine-card-name" data-i18n="medicines.prod2Name"></h3>
+          <p class="medicine-card-name-hi" data-i18n="medicines.prod2NameHi"></p>
+          <p class="medicine-card-desc" data-i18n="medicines.prod2Desc"></p>
+        </div>
+        <div class="medicine-card-footer">
+          <span class="medicine-card-price" data-i18n="medicines.prod2Price"></span>
+          <button class="medicine-card-btn" aria-label="Add to cart">&#128722;</button>
+        </div>
+      </div>
+
+      <div class="medicine-card reveal medicine-item" data-cat="loss">
+        <div class="medicine-card-img">
+          <img src="https://images.unsplash.com/photo-1591445170919-061f3999722a?w=600&q=80" alt="Methi Capsules" loading="lazy">
+          <span class="medicine-card-badge" data-i18n="medicines.catLoss"></span>
+        </div>
+        <div class="medicine-card-body">
+          <h3 class="medicine-card-name" data-i18n="medicines.prod3Name"></h3>
+          <p class="medicine-card-name-hi" data-i18n="medicines.prod3NameHi"></p>
+          <p class="medicine-card-desc" data-i18n="medicines.prod3Desc"></p>
+        </div>
+        <div class="medicine-card-footer">
+          <span class="medicine-card-price" data-i18n="medicines.prod3Price"></span>
+          <button class="medicine-card-btn" aria-label="Add to cart">&#128722;</button>
+        </div>
+      </div>
+
+      <div class="medicine-card reveal medicine-item" data-cat="loss">
+        <div class="medicine-card-img">
+          <img src="https://images.unsplash.com/photo-1600855608310-1a858036ee74?w=600&q=80" alt="Cinnamon Extract" loading="lazy">
+          <span class="medicine-card-badge" data-i18n="medicines.catLoss"></span>
+        </div>
+        <div class="medicine-card-body">
+          <h3 class="medicine-card-name" data-i18n="medicines.prod4Name"></h3>
+          <p class="medicine-card-name-hi" data-i18n="medicines.prod4NameHi"></p>
+          <p class="medicine-card-desc" data-i18n="medicines.prod4Desc"></p>
+        </div>
+        <div class="medicine-card-footer">
+          <span class="medicine-card-price" data-i18n="medicines.prod4Price"></span>
+          <button class="medicine-card-btn" aria-label="Add to cart">&#128722;</button>
+        </div>
+      </div>
+
+      <!-- Weight Gain Products -->
+      <div class="medicine-card reveal medicine-item" data-cat="gain">
+        <div class="medicine-card-img">
+          <img src="https://images.unsplash.com/photo-1556228578-0d85b5f1a931?w=600&q=80" alt="Ashwagandha Capsules" loading="lazy">
+          <span class="medicine-card-badge" data-i18n="medicines.catGain"></span>
+        </div>
+        <div class="medicine-card-body">
+          <h3 class="medicine-card-name" data-i18n="medicines.prod5Name"></h3>
+          <p class="medicine-card-name-hi" data-i18n="medicines.prod5NameHi"></p>
+          <p class="medicine-card-desc" data-i18n="medicines.prod5Desc"></p>
+        </div>
+        <div class="medicine-card-footer">
+          <span class="medicine-card-price" data-i18n="medicines.prod5Price"></span>
+          <button class="medicine-card-btn" aria-label="Add to cart">&#128722;</button>
+        </div>
+      </div>
+
+      <div class="medicine-card reveal medicine-item" data-cat="gain">
+        <div class="medicine-card-img">
+          <img src="https://images.unsplash.com/photo-1603421087070-d9f1e76b9676?w=600&q=80" alt="Shatavari Powder" loading="lazy">
+          <span class="medicine-card-badge" data-i18n="medicines.catGain"></span>
+        </div>
+        <div class="medicine-card-body">
+          <h3 class="medicine-card-name" data-i18n="medicines.prod6Name"></h3>
+          <p class="medicine-card-name-hi" data-i18n="medicines.prod6NameHi"></p>
+          <p class="medicine-card-desc" data-i18n="medicines.prod6Desc"></p>
+        </div>
+        <div class="medicine-card-footer">
+          <span class="medicine-card-price" data-i18n="medicines.prod6Price"></span>
+          <button class="medicine-card-btn" aria-label="Add to cart">&#128722;</button>
+        </div>
+      </div>
+
+      <div class="medicine-card reveal medicine-item" data-cat="gain">
+        <div class="medicine-card-img">
+          <img src="https://images.unsplash.com/photo-1591445170919-061f3999722a?w=600&q=80" alt="Safed Musli" loading="lazy">
+          <span class="medicine-card-badge" data-i18n="medicines.catGain"></span>
+        </div>
+        <div class="medicine-card-body">
+          <h3 class="medicine-card-name" data-i18n="medicines.prod7Name"></h3>
+          <p class="medicine-card-name-hi" data-i18n="medicines.prod7NameHi"></p>
+          <p class="medicine-card-desc" data-i18n="medicines.prod7Desc"></p>
+        </div>
+        <div class="medicine-card-footer">
+          <span class="medicine-card-price" data-i18n="medicines.prod7Price"></span>
+          <button class="medicine-card-btn" aria-label="Add to cart">&#128722;</button>
+        </div>
+      </div>
+
+      <div class="medicine-card reveal medicine-item" data-cat="gain">
+        <div class="medicine-card-img">
+          <img src="https://images.unsplash.com/photo-1556228578-0d85b5f1a931?w=600&q=80" alt="Chyawanprash" loading="lazy">
+          <span class="medicine-card-badge" data-i18n="medicines.catGain"></span>
+        </div>
+        <div class="medicine-card-body">
+          <h3 class="medicine-card-name" data-i18n="medicines.prod8Name"></h3>
+          <p class="medicine-card-name-hi" data-i18n="medicines.prod8NameHi"></p>
+          <p class="medicine-card-desc" data-i18n="medicines.prod8Desc"></p>
+        </div>
+        <div class="medicine-card-footer">
+          <span class="medicine-card-price" data-i18n="medicines.prod8Price"></span>
+          <button class="medicine-card-btn" aria-label="Add to cart">&#128722;</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="medicineEmpty" class="medicine-empty hidden reveal">
+      <p data-i18n="medicines.noProducts"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s0 8 6 10 6-10 6-10"/><path d="M2 12s0 8 6 10 6-10 6-10"/></svg>
+          <span class="hi">कायाकल्प</span><span class="en">Kayakalp</span>
+        </a>
+        <p data-i18n="footer.tagline"></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.quickLinks"></h4>
+        <ul>
+          <li><a href="weight-loss.html" data-i18n="common.navWeightLoss"></a></li>
+          <li><a href="weight-gain.html" data-i18n="common.navWeightGain"></a></li>
+          <li><a href="medicines.html" data-i18n="common.navMedicines"></a></li>
+          <li><a href="contact.html" data-i18n="footer.contactUs"></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contactUs"></h4>
+        <ul>
+          <li>📞 <a href="tel:+919000000000" data-i18n="footer.phone"></a></li>
+          <li>✉️ <a href="mailto:hello@kayakalp.example.com" data-i18n="footer.email"></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer" data-i18n="common.footerDisclaimer"></p>
+    <div class="footer-bottom">© 2026 Kayakalp. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919000000000" class="whatsapp-float" aria-label="Chat on WhatsApp">&#9993;</a>
+<button id="backToTop" aria-label="Back to top">&#8679;</button>
+
+<script src="js/lang.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const filterBtns = document.querySelectorAll('.medicine-filter-btn');
+  const medicineItems = document.querySelectorAll('.medicine-item');
+  const emptyState = document.getElementById('medicineEmpty');
+
+  function filterMedicines() {
+    const activeFilter = document.querySelector('.medicine-filter-btn.active').dataset.filter;
+    let visibleCount = 0;
+
+    medicineItems.forEach(item => {
+      const cat = item.dataset.cat;
+      const show = activeFilter === 'all' || cat === activeFilter;
+      item.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    if (visibleCount === 0) {
+      emptyState.classList.remove('hidden');
+    } else {
+      emptyState.classList.add('hidden');
+    }
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterMedicines();
+    });
+  });
+
+  // Initialize
+  filterMedicines();
+</script>
+</body>
+</html>

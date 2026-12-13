@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Booking orders collection
+    match /orders/{orderId} {
+      // Anyone (including unauthenticated) can CREATE an order with strict field validation
+      allow create: if request.auth == null
+        && request.resource.data.keys() == [
+          'name', 'mobile', 'age', 'height', 'weight', 'goal',
+          'address', 'village', 'district', 'state', 'pincode',
+          'message', 'consent', 'status', 'createdAt'
+        ]
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.mobile is string
+        && request.resource.data.mobile.size() == 10
+        && request.resource.data.age is number
+        && request.resource.data.age > 0
+        && request.resource.data.age <= 120
+        && request.resource.data.height is number
+        && request.resource.data.height > 0
+        && request.resource.data.height <= 250
+        && request.resource.data.weight is number
+        && request.resource.data.weight > 0
+        && request.resource.data.weight <= 250
+        && (request.resource.data.goal == 'weight-loss' || request.resource.data.goal == 'weight-gain')
+        && request.resource.data.address is string
+        && request.resource.data.address.size() > 0
+        && request.resource.data.village is string
+        && request.resource.data.village.size() > 0
+        && request.resource.data.district is string
+        && request.resource.data.district.size() > 0
+        && request.resource.data.state is string
+        && request.resource.data.state.size() > 0
+        && request.resource.data.pincode is string
+        && request.resource.data.pincode.size() == 6
+        && request.resource.data.message is string
+        && request.resource.data.consent == true
+        && request.resource.data.status == 'new';
+
+      // Only authenticated admin can READ, UPDATE, DELETE orders
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // No other collections accessible
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

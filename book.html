@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>बुक करें | कायाकल्प</title>
+  <meta name="description" content="आयुर्वेदिक परामर्श या ऑर्डर बुक करें — वजन घटाने और बढ़ाने के लिए देशी हर्बल उपचार।">
+  <meta property="og:title" content="बुक करें | कायाकल्प">
+  <meta property="og:description" content="आयुर्वेदिक परामर्श या ऑर्डर बुक करें।">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kayakalp.example.com/book.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231B5E20'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a href="index.html" class="logo">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s0 8 6 10 6-10 6-10"/><path d="M2 12s0 8 6 10 6-10 6-10"/></svg>
+      <span class="hi">कायाकल्प</span><span class="en">Kayakalp</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" data-i18n="common.navHome"></a>
+      <a href="about.html" data-i18n="common.navAbout"></a>
+      <a href="weight-loss.html" data-i18n="common.navWeightLoss"></a>
+      <a href="weight-gain.html" data-i18n="common.navWeightGain"></a>
+      <a href="medicines.html" data-i18n="common.navMedicines"></a>
+      <a href="herbs.html" data-i18n="common.navHerbs"></a>
+      <a href="diet-plans.html" data-i18n="common.navDietPlans"></a>
+      <a href="yoga.html" data-i18n="common.navYoga"></a>
+      <a href="blog.html" data-i18n="common.navBlog"></a>
+      <a href="faq.html" data-i18n="common.navFAQ"></a>
+      <a href="contact.html" data-i18n="common.navContact"></a>
+      <a href="disclaimer.html" data-i18n="common.navDisclaimer"></a>
+    </nav>
+    <button id="langToggle" data-i18n="common.langEn"></button>
+    <button id="navToggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<section class="page-header reveal">
+  <div class="container">
+    <h1 data-i18n="booking.title"></h1>
+    <p data-i18n="booking.subtitle"></p>
+  </div>
+</section>
+
+<section class="section section-coffee reveal" style="background:var(--latte-soft);">
+  <div class="container">
+    <div style="max-width:700px;margin:0 auto;">
+      <form id="bookingForm" class="contact-form" novalidate>
+        <!-- Honeypot field for bot protection -->
+        <div style="position:absolute;left:-9999px;pointer-events:none;">
+          <label>Leave this field empty</label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formName"></label>
+          <input type="text" name="name" id="bkName" data-i18n="booking.formNameHi" required>
+          <div class="error-msg" id="errName"></div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formMobile"></label>
+          <input type="tel" name="mobile" id="bkMobile" maxlength="10" data-i18n="booking.formMobileHi" required>
+          <div class="error-msg" id="errMobile"></div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formAge"></label>
+          <input type="number" name="age" id="bkAge" min="1" max="120" data-i18n="booking.formAgeHi" required>
+          <div class="error-msg" id="errAge"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="field">
+            <label data-i18n="booking.formHeight"></label>
+            <input type="number" name="height" id="bkHeight" min="50" max="250" data-i18n="booking.formHeightHi" required>
+            <div class="error-msg" id="errHeight"></div>
+          </div>
+          <div class="field">
+            <label data-i18n="booking.formWeight"></label>
+            <input type="number" name="weight" id="bkWeight" min="20" max="250" data-i18n="booking.formWeightHi" required>
+            <div class="error-msg" id="errWeight"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formGoal"></label>
+          <select name="goal" id="bkGoal" required>
+            <option value="" disabled selected></option>
+            <option value="weight-loss" data-i18n="booking.goalLoss"></option>
+            <option value="weight-gain" data-i18n="booking.goalGain"></option>
+          </select>
+          <div class="error-msg" id="errGoal"></div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formAddress"></label>
+          <input type="text" name="address" id="bkAddress" data-i18n="booking.formAddressHi" required>
+          <div class="error-msg" id="errAddress"></div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formVillage"></label>
+          <input type="text" name="village" id="bkVillage" data-i18n="booking.formVillageHi" required>
+          <div class="error-msg" id="errVillage"></div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formDistrict"></label>
+          <input type="text" name="district" id="bkDistrict" data-i18n="booking.formDistrictHi" required>
+          <div class="error-msg" id="errDistrict"></div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formState"></label>
+          <select name="state" id="bkState" required>
+            <option value="" disabled selected></option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+            <option value="Assam">Assam</option>
+            <option value="Bihar">Bihar</option>
+            <option value="Chhattisgarh">Chhattisgarh</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Goa">Goa</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Haryana">Haryana</option>
+            <option value="Himachal Pradesh">Himachal Pradesh</option>
+            <option value="Jharkhand">Jharkhand</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Manipur">Manipur</option>
+            <option value="Meghalaya">Meghalaya</option>
+            <option value="Mizoram">Mizoram</option>
+            <option value="Nagaland">Nagaland</option>
+            <option value="Odisha">Odisha</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Sikkim">Sikkim</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Tripura">Tripura</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Uttarakhand">Uttarakhand</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+            <option value="Chandigarh">Chandigarh</option>
+            <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+            <option value="Lakshadweep">Lakshadweep</option>
+            <option value="Puducherry">Puducherry</option>
+            <option value="Ladakh">Ladakh</option>
+            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+          </select>
+          <div class="error-msg" id="errState"></div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formPincode"></label>
+          <input type="text" name="pincode" id="bkPincode" maxlength="6" data-i18n="booking.formPincodeHi" required>
+          <div class="error-msg" id="errPincode"></div>
+        </div>
+
+        <div class="field">
+          <label data-i18n="booking.formMessage"></label>
+          <textarea name="message" id="bkMessage" rows="4" data-i18n="booking.formMessageHi"></textarea>
+        </div>
+
+        <div class="field" style="display:flex;align-items:flex-start;gap:10px;padding-top:4px;">
+          <input type="checkbox" name="consent" id="bkConsent" required>
+          <label style="font-weight:600;color:var(--text-deep);font-size:0.9rem;line-height:1.4;margin-bottom:0;" data-i18n="booking.consent"></label>
+          <div class="error-msg" id="errConsent"></div>
+        </div>
+
+        <div class="error-msg" id="errGeneral" style="text-align:center;margin-top:12px;"></div>
+
+        <button type="submit" id="bkSubmit" class="btn btn-gold" style="width:100%;margin-top:10px;" data-i18n="booking.btnSubmit"></button>
+        <div id="bkLoading" class="hidden" style="text-align:center;margin-top:10px;color:var(--text-deep);font-weight:600;" data-i18n="booking.btnLoading"></div>
+      </form>
+
+      <div id="bkSuccess" class="hidden" style="text-align:center;padding:26px;background:var(--herbal-green);color:var(--text-light);border-radius:var(--radius);margin-top:18px;border:1px solid var(--light-leaf);">
+        <h2 style="font-size:1.5rem;margin-bottom:8px;" id="bkSuccessTitle" data-i18n="booking.successTitle"></h2>
+        <p id="bkSuccessMsg" data-i18n="booking.successMsg"></p>
+      </div>
+
+      <div style="margin-top:16px;font-size:0.86rem;color:var(--text-muted);text-align:center;line-height:1.5;">
+        <p><strong data-i18n="booking.privacyNote"></strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s0 8 6 10 6-10 6-10"/><path d="M2 12s0 8 6 10 6-10 6-10"/></svg>
+          <span class="hi">कायाकल्प</span><span class="en">Kayakalp</span>
+        </a>
+        <p data-i18n="footer.tagline"></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.quickLinks"></h4>
+        <ul>
+          <li><a href="weight-loss.html" data-i18n="common.navWeightLoss"></a></li>
+          <li><a href="weight-gain.html" data-i18n="common.navWeightGain"></a></li>
+          <li><a href="contact.html" data-i18n="footer.contactUs"></a></li>
+          <li><a href="disclaimer.html" data-i18n="common.navDisclaimer"></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contactUs"></h4>
+        <ul>
+          <li>📞 <a href="tel:+919000000000" data-i18n="footer.phone"></a></li>
+          <li>✉️ <a href="mailto:hello@kayakalp.example.com" data-i18n="footer.email"></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer" data-i18n="common.footerDisclaimer"></p>
+    <div class="footer-bottom">© 2026 Kayakalp. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919000000000" class="whatsapp-float" aria-label="Chat on WhatsApp">&#9993;</a>
+<button id="backToTop" aria-label="Back to top">&#8679;</button>
+
+<script src="js/lang.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const form = document.getElementById('bookingForm');
+  const submitBtn = document.getElementById('bkSubmit');
+  const loading = document.getElementById('bkLoading');
+  const success = document.getElementById('bkSuccess');
+  const errGeneral = document.getElementById('errGeneral');
+  const isHi = () => document.documentElement.lang === 'hi';
+
+  const fields = {
+    name: { id: 'bkName', err: 'errName', rule: v => v.trim().length > 0, msgKey: 'errName' },
+    mobile: { id: 'bkMobile', err: 'errMobile', rule: v => /^\d{10}$/.test(v.trim()), msgKey: 'errMobile' },
+    age: { id: 'bkAge', err: 'errAge', rule: v => v.trim().length > 0 && Number(v) >= 1, msgKey: 'errAge' },
+    height: { id: 'bkHeight', err: 'errHeight', rule: v => Number(v) > 0, msgKey: 'errHeight' },
+    weight: { id: 'bkWeight', err: 'errWeight', rule: v => Number(v) > 0, msgKey: 'errWeight' },
+    goal: { id: 'bkGoal', err: 'errGoal', rule: v => v && v !== '', msgKey: 'errGoal' },
+    address: { id: 'bkAddress', err: 'errAddress', rule: v => v.trim().length > 0, msgKey: 'errAddress' },
+    village: { id: 'bkVillage', err: 'errVillage', rule: v => v.trim().length > 0, msgKey: 'errVillage' },
+    district: { id: 'bkDistrict', err: 'errDistrict', rule: v => v.trim().length > 0, msgKey: 'errDistrict' },
+    state: { id: 'bkState', err: 'errState', rule: v => v && v !== '', msgKey: 'errState' },
+    pincode: { id: 'bkPincode', err: 'errPincode', rule: v => /^\d{6}$/.test(v.trim()), msgKey: 'errPincode' },
+    consent: { id: 'bkConsent', err: 'errConsent', rule: v => v === true, msgKey: 'errConsent' }
+  };
+
+  function showErr(key, show) {
+    const el = document.getElementById(fields[key].err);
+    const inp = document.getElementById(fields[key].id);
+    if (el) el.style.display = show ? 'block' : 'none';
+    if (inp) inp.style.borderColor = show ? '#c62828' : '';
+  }
+
+  function clearErrs() {
+    Object.keys(fields).forEach(k => showErr(k, false));
+    errGeneral.style.display = 'none';
+    errGeneral.textContent = '';
+  }
+
+  function setMsg(key) {
+    return isHi() ? translations.hi.booking[key] : translations.en.booking[key];
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrs();
+
+    const honeypot = form.querySelector('input[name="website"]');
+    if (honeypot && honeypot.value.trim() !== '') return;
+
+    let valid = true;
+    const data = {};
+    Object.entries(fields).forEach(([key, cfg]) => {
+      const el = document.getElementById(cfg.id);
+      let val;
+      if (key === 'consent') val = el.checked;
+      else if (el.tagName === 'SELECT') val = el.value;
+      else val = el.value;
+      data[key] = val;
+      if (!cfg.rule(val)) { showErr(key, true); valid = false; }
+    });
+
+    if (!valid) {
+      errGeneral.textContent = setMsg('errSubmit');
+      errGeneral.style.display = 'block';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = setMsg('btnLoading');
+    loading.classList.remove('hidden');
+    success.classList.add('hidden');
+
+    try {
+      await saveOrder(data);
+      submitBtn.textContent = setMsg('btnLoading');
+      form.style.display = 'none';
+      success.classList.remove('hidden');
+    } catch (err) {
+      errGeneral.textContent = setMsg('errSubmit');
+      errGeneral.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = setMsg('btnSubmit');
+      loading.classList.add('hidden');
+    }
+  });
+
+  async function saveOrder(data) {
+    const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js');
+    const { getFirestore, collection, addDoc, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js');
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const docData = {
+      name: data.name,
+      mobile: data.mobile,
+      age: Number(data.age),
+      height: Number(data.height),
+      weight: Number(data.weight),
+      goal: data.goal,
+      address: data.address,
+      village: data.village,
+      district: data.district,
+      state: data.state,
+      pincode: data.pincode,
+      message: data.message || '',
+      consent: Boolean(data.consent),
+      status: 'new',
+      createdAt: serverTimestamp()
+    };
+    return addDoc(collection(db, ORDERS_COLLECTION), docData);
+  }
+</script>
+</body>
+</html>

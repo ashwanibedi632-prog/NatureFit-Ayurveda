@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | Kayakalp</title>
+  <meta name="description" content="Kayakalp private admin dashboard — manage booking orders.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231B5E20'/%3E%3Ctext x='50' y='65' font-size='50' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-wrap { max-width: 400px; margin: 60px auto; background: var(--latte); border: 1px solid rgba(78,52,46,0.18); border-radius: var(--radius); padding: 32px; text-align: center; }
+    .auth-wrap h2 { color: var(--text-deep); margin-bottom: 20px; }
+    .auth-wrap .field { text-align: left; margin-bottom: 16px; }
+    .auth-wrap label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: var(--text-deep); }
+    .auth-wrap input { width: 100%; padding: 12px 14px; border: 1px solid var(--coffee); border-radius: 10px; background: var(--latte-soft); color: var(--text-coffee); }
+    .auth-error { color: #c62828; font-size: 0.88rem; margin-bottom: 14px; display: none; }
+    .dashboard { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .dash-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+    .dash-head h1 { color: var(--text-deep); font-size: 1.5rem; margin: 0; }
+    .badge-count { background: var(--gold); color: var(--text-coffee); padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 0.95rem; }
+    .empty-state { text-align: center; padding: 40px; color: var(--text-muted); }
+    .order-card { background: var(--latte); border: 1px solid rgba(78,52,46,0.18); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .order-card .kv div { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 3px; }
+    .order-card .kv strong { color: var(--text-deep); font-size: 0.95rem; }
+    .actions-col { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .btn-status { border: none; cursor: pointer; border-radius: 8px; font-size: 0.78rem; font-weight: 600; padding: 5px 11px; }
+    .btn-new { background: #ffebee; color: #c62828; }
+    .btn-contacted { background: #e3f2fd; color: #1565c0; }
+    .btn-completed { background: #e8f5e9; color: var(--herbal-green); }
+    .btn-logout { background: var(--coffee-dark); color: var(--text-light); border: none; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .btn-logout:hover { background: var(--coffee); }
+    .btn-export { background: var(--herbal-green); color: var(--text-light); border: none; padding: 8px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .btn-export:hover { background: var(--deep-green); }
+    @media (max-width: 700px) { table.admin-table { display: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a href="admin.html" class="logo">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s0 8 6 10 6-10 6-10"/><path d="M2 12s0 8 6 10 6-10 6-10"/></svg>
+      <span class="hi">कायाकल्प Admin</span><span class="en">Kayakalp Admin</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button id="langToggle" data-i18n="common.langEn"></button>
+      <a href="index.html" class="btn-ghost" style="padding:6px 14px;font-size:0.85rem;">View Site</a>
+    </div>
+  </div>
+</header>
+
+<section class="section section-coffee" style="background:var(--latte-soft);min-height:80vh;">
+  <div class="container">
+    <!-- Login view -->
+    <div id="authView" class="auth-wrap reveal">
+      <h2>Admin Login</h2>
+      <div class="auth-error" id="authError"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="adminEmail" required placeholder="admin@kayakalp.example.com">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="adminPass" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+      <p style="margin-top:14px;font-size:0.88rem;color:var(--text-muted);">Not linked from public menu. Private admin area.</p>
+    </div>
+
+    <!-- Dashboard view -->
+    <div id="dashView" class="hidden">
+      <div class="dash-head reveal">
+        <h1>Orders Management</h1>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <span id="newCount" class="badge-count">New Orders: 0</span>
+          <button class="btn-export" id="btnExport">Export CSV</button>
+          <button class="btn-logout" id="btnLogout">Logout</button>
+        </div>
+      </div>
+
+      <div class="admin-toolbar reveal" style="margin-bottom:10px;">
+        <input type="text" id="dashSearch" class="admin-search" placeholder="Search name, mobile, address...">
+        <select id="dashGoalFilter" class="admin-select">
+          <option value="">All Goals</option>
+          <option value="weight-loss">Weight Loss</option>
+          <option value="weight-gain">Weight Gain</option>
+        </select>
+        <select id="dashStatusFilter" class="admin-select">
+          <option value="">All Status</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+
+      <div class="admin-table-wrap reveal">
+        <table class="admin-table" id="ordersTable">
+          <thead>
+            <tr>
+              <th>Date</th><th>Name</th><th>Mobile</th><th>Age/Ht/Wt</th><th>Goal</th><th>Address</th><th>Message</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+        <div id="dashEmpty" class="hidden empty-state">No orders found.</div>
+      </div>
+
+      <!-- Mobile cards view -->
+      <div id="dashCards" class="hidden"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="text-align:center;opacity:0.6;font-size:0.8rem;">© 2026 Kayakalp Admin. Private dashboard.</div>
+  </div>
+</footer>
+
+<script src="js/firebase-config.js"></script>
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+  import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const authView = document.getElementById('authView');
+  const dashView = document.getElementById('dashView');
+  const loginForm = document.getElementById('loginForm');
+  const authError = document.getElementById('authError');
+  const ordersBody = document.getElementById('ordersBody');
+  const dashEmpty = document.getElementById('dashEmpty');
+  const dashCards = document.getElementById('dashCards');
+  const newCount = document.getElementById('newCount');
+  const btnExport = document.getElementById('btnExport');
+  const btnLogout = document.getElementById('btnLogout');
+  const dashSearch = document.getElementById('dashSearch');
+  const dashGoalFilter = document.getElementById('dashGoalFilter');
+  const dashStatusFilter = document.getElementById('dashStatusFilter');
+
+  let orders = [];
+
+  function showAuth() { authView.classList.remove('hidden'); dashView.classList.add('hidden'); }
+  function showDash() { authView.classList.add('hidden'); dashView.classList.remove('hidden'); }
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    authError.style.display = 'none';
+    try {
+      await signInWithEmailAndPassword(auth, loginForm.adminEmail.value, loginForm.adminPass.value);
+      loginForm.reset();
+    } catch (err) {
+      authError.textContent = 'Invalid email or password.';
+      authError.style.display = 'block';
+    }
+  });
+
+  btnLogout.addEventListener('click', async () => {
+    await signOut(auth);
+    showAuth();
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) showDash();
+    else showAuth();
+  });
+
+  function statusLabel(s) {
+    const map = { new: 'New', contacted: 'Contacted', completed: 'Completed' };
+    return map[s] || s;
+  }
+
+  window.changeStatus = async (btn, id, current) => {
+    const order = orders.find(o => o.id === id);
+    if (!order) return;
+    const next = current === 'new' ? 'contacted' : current === 'contacted' ? 'completed' : 'new';
+    try {
+      await updateDoc(doc(db, ORDERS_COLLECTION, id), { status: next });
+      btn.dataset.status = next;
+      btn.className = 'btn-status btn-' + next;
+      btn.textContent = statusLabel(next);
+    } catch (err) {
+      alert('Failed to update status.');
+    }
+  };
+
+  function fmtDate(ts) {
+    if (!ts) return '-';
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString(undefined, { year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit' });
+  }
+
+  function escapeHtml(t) { return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
+
+  function render() {
+    const search = dashSearch.value.toLowerCase();
+    const gf = dashGoalFilter.value;
+    const sf = dashStatusFilter.value;
+
+    let filtered = orders.filter(o => {
+      const hay = (o.name||'') + ' ' + (o.mobile||'') + ' ' + (o.address||'') + ' ' + (o.village||'') + ' ' + (o.district||'');
+      const m = !search || hay.toLowerCase().includes(search);
+      const g = !gf || o.goal === gf;
+      const s = !sf || o.status === sf;
+      return m && g && s;
+    });
+
+    filtered.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    const newTotal = orders.filter(o => o.status === 'new').length;
+    newCount.textContent = `New Orders: ${newTotal}`;
+
+    if (filtered.length === 0) {
+      ordersBody.innerHTML = '';
+      dashEmpty.classList.remove('hidden');
+      dashCards.innerHTML = '';
+      return;
+    }
+    dashEmpty.classList.add('hidden');
+
+    // Desktop table
+    ordersBody.innerHTML = filtered.map(o => {
+      const statusCls = 'btn-' + o.status;
+      const newBadge = o.status === 'new' ? `<span class="new-badge">NEW</span>` : '';
+      return `<tr>
+        <td>${fmtDate(o.createdAt)}</td>
+        <td><strong>${escapeHtml(o.name)}</strong></td>
+        <td><a href="tel:${o.mobile}">${escapeHtml(o.mobile)}</a></td>
+        <td>${o.age || '-'}/${o.height || '-'}/${o.weight || '-'}</td>
+        <td>${o.goal}</td>
+        <td>${escapeHtml(o.address)}<br><small style="opacity:0.7">${escapeHtml(o.village)}, ${escapeHtml(o.district)}, ${escapeHtml(o.state)} ${o.pincode||''}</small></td>
+        <td>${escapeHtml(o.message || '-')}</td>
+        <td><button class="btn-status ${statusCls}" onclick="changeStatus(this, '${o.id}', '${o.status}')">${statusLabel(o.status)}</button>${newBadge}</td>
+        <td><a href="https://wa.me/${o.mobile}" class="btn-status btn-new" style="padding:3px 8px;">WhatsApp</a></td>
+      </tr>`;
+    }).join('');
+
+    // Mobile cards
+    dashCards.innerHTML = filtered.map(o => {
+      const newBadge = o.status === 'new' ? `<span class="new-badge">NEW</span>` : '';
+      return `<div class="order-card reveal">
+        <div class="kv"><div><strong>Name</strong></div><div>${escapeHtml(o.name)}</div></div>
+        <div class="kv"><div><strong>Mobile</strong></div><div><a href="tel:${o.mobile}">${escapeHtml(o.mobile)}</a></div></div>
+        <div class="kv"><div><strong>Age/Ht/Wt</strong></div><div>${o.age || '-'}/${o.height || '-'}/${o.weight || '-'}</div></div>
+        <div class="kv"><div><strong>Goal</strong></div><div>${o.goal}</div></div>
+        <div class="kv"><div><strong>Address</strong></div><div>${escapeHtml(o.address)}, ${escapeHtml(o.village)}, ${escapeHtml(o.district)}, ${escapeHtml(o.state)} ${o.pincode||''}</div></div>
+        <div class="kv"><div><strong>Message</strong></div><div>${escapeHtml(o.message || '-')}</div></div>
+        <div class="kv"><div><strong>Date</strong></div><div>${fmtDate(o.createdAt)}</div></div>
+        <div class="actions-col">
+          <button class="btn-status btn-${o.status}" onclick="changeStatus(this, '${o.id}', '${o.status}')">${statusLabel(o.status)}</button>
+          ${newBadge}
+          <a href="https://wa.me/${o.mobile}" class="btn-status btn-new">WhatsApp</a>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  dashSearch.addEventListener('input', render);
+  dashGoalFilter.addEventListener('change', render);
+  dashStatusFilter.addEventListener('change', render);
+
+  btnExport.addEventListener('click', () => {
+    const search = dashSearch.value.toLowerCase();
+    const gf = dashGoalFilter.value;
+    const sf = dashStatusFilter.value;
+    let data = orders.filter(o => {
+      const hay = (o.name||'')+' '+(o.mobile||'')+' '+(o.address||'');
+      const m = !search || hay.toLowerCase().includes(search);
+      const g = !gf || o.goal === gf;
+      const s = !sf || o.status === sf;
+      return m && g && s;
+    });
+    data.sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
+    const headers = ['Date','Name','Mobile','Age','Height','Weight','Goal','Address','Village','District','State','Pincode','Message','Status'];
+    const rows = data.map(o => [
+      fmtDate(o.createdAt), o.name||'', o.mobile||'', o.age||'', o.height||'', o.weight||'', o.goal||'', o.address||'', o.village||'', o.district||'', o.state||'', o.pincode||'', o.message||'', statusLabel(o.status)
+    ]);
+    const csv = [headers, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'kayakalp-orders.csv'; a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Listen to orders (newest first via query)
+  const q = query(collection(db, ORDERS_COLLECTION), orderBy('createdAt', 'desc'));
+  onSnapshot(q, (snap) => {
+    orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    render();
+  });
+</script>
+</body>
+</html>

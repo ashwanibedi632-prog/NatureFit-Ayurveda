@@ -455,12 +455,15 @@ html[lang="hi"] .card-banner-hi {
   transition: var(--trans);
 }
 .remedy-card:hover { box-shadow: var(--shadow); border-color: var(--herbal-green); }
+.remedy-card { overflow: hidden; }
 .remedy-card h4 { font-size: 1.1rem; color: var(--herbal-green); margin-bottom: 8px; }
 .remedy-card p { font-size: 0.93rem; color: var(--text-muted); }
 .remedy-img { width: 100%; max-width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: contain; border-radius: 12px; margin-bottom: 14px; border: 1px solid rgba(78,52,46,0.18); display: block; }
 .remedy-img-triphala { aspect-ratio: 3 / 4; height: auto; object-fit: contain; background: transparent; }
 .remedy-img-shatavari { aspect-ratio: 3 / 4; height: auto; object-fit: contain; background: transparent; }
 .remedy-img-lemon-honey { aspect-ratio: 3 / 4; height: auto; object-fit: contain; }
+.remedy-img-methi { width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; margin-bottom: 14px; border: 1px solid rgba(78,52,46,0.18); display: block; }
+.remedy-img-jeera { width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; margin-bottom: 14px; border: 1px solid rgba(78,52,46,0.18); display: block; }
 
 /* Do's don'ts */
 .dos-donts { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
@@ -468,6 +471,7 @@ html[lang="hi"] .card-banner-hi {
 .list-box h4 { color: var(--herbal-green); margin-bottom: 14px; font-size: 1.1rem; }
 .list-box li { margin-bottom: 10px; font-size: 0.93rem; color: var(--text-coffee); padding-left: 22px; position: relative; }
 .list-box li::before { content: '•'; color: var(--gold); font-weight: bold; position: absolute; left: 0; }
+.dos-image { width: 100%; max-width: 100%; height: auto; max-height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 14px; border: 1px solid rgba(78,52,46,0.18); }
 
 /* Herbs filter */
 .herbs-controls { display: flex; gap: 10px; margin-bottom: 26px; flex-wrap: wrap; align-items: center; }
