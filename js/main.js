@@ -80,7 +80,7 @@ const quizForm = document.getElementById('quizForm');
 if (quizForm) {
   let answers = { a: 0, b: 0, c: 0 };
   quizForm.addEventListener('change', (e) => {
-    if (e.target.name && e.target.value) answers[e.target.value] += 0;
+    if (e.target.name && e.target.value) answers[e.target.value] = (answers[e.target.value] || 0) + 1;
   });
   quizForm.addEventListener('submit', (e) => {
     e.preventDefault();

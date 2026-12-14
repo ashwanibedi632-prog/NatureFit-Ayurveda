@@ -288,12 +288,16 @@ header.scrolled { box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
 }
 /* Language-specific banner images */
 html[lang="en"] .card-banner-hi,
-html[lang="hi"] .card-banner-en {
-  display: none;
+html[lang="hi"] .card-banner-en,
+html[lang="en"] .banner-img.card-banner-hi,
+html[lang="hi"] .banner-img.card-banner-en {
+  display: none !important;
 }
 html[lang="en"] .card-banner-en,
-html[lang="hi"] .card-banner-hi {
-  display: block;
+html[lang="hi"] .card-banner-hi,
+html[lang="en"] .banner-img.card-banner-en,
+html[lang="hi"] .banner-img.card-banner-hi {
+  display: block !important;
 }
 .card-icon { width: 56px; height: 56px; border-radius: 14px; background: var(--herbal-green); color: var(--text-light); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; }
 .card h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--text-deep); }

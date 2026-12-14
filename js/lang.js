@@ -87,6 +87,8 @@ const translations = {
     // Weight Loss
     weightLoss: {
       title: "Weight Loss — Desi Nuskhe",
+      bannerTitle: "Weight Loss",
+      bannerDesc: "Ayurvedic desi nuskhe to manage Kapha, reduce toxins (ama), and support healthy weight loss naturally.",
       ayurvedicView: "Ayurvedic View",
       viewDesc: "Weight gain is often linked to Kapha imbalance, accumulation of toxins (ama), slow digestion (mandagni), and sedentary lifestyle.",
       remediesTitle: "Desi Nuskhe for Weight Loss",
@@ -607,6 +609,8 @@ const translations = {
     // Weight Loss
     weightLoss: {
       title: "वजन घटाना — देशी नुस्खे",
+      bannerTitle: "वजन घटाना",
+      bannerDesc: "कफ संतुलन, विषाक्त पदार्थ (आम) कम करने और प्राकृतिक रूप से स्वस्थ वजन घटाने के आयुर्वेदिक देशी नुस्खे।",
       ayurvedicView: "आयुर्वेदिक दृष्टिकोण",
       viewDesc: "वजन बढ़ना अक्सर कफ असंतुलन, विषाक्त पदार्थों (आम) का संचय, धीमी पाचन (मंदाग्नि) और गतिहीन जीवनशैली से जुड़ा होता है।",
       remediesTitle: "वजन घटाने के देशी नुस्खे",
