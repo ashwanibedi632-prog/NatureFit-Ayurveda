@@ -64,7 +64,23 @@ const translations = {
       blogTitle: "Latest from the Blog",
       faqTitle: "Frequently Asked Questions",
       contactTitle: "Get in Touch",
-      contactDesc: "Have a question? Reach out to us."
+      contactDesc: "Have a question? Reach out to us.",
+      testimonial1Text: "Excellent Ayurvedic remedies for weight loss. Simple desi nuskhe that actually work without any side effects. Highly recommend Kayakalp!",
+      testimonial1Name: "Ramesh Sharma",
+      testimonial1Place: "Delhi, India",
+      testimonial1Tag: "Sample review — to be replaced with real customer feedback",
+      testimonial2Text: "Best place for natural weight gain guidance. Ashwagandha with warm milk worked wonders for me. Truly authentic Ayurvedic wisdom!",
+      testimonial2Name: "Sunita Patel",
+      testimonial2Place: "Pune, India",
+      testimonial2Tag: "Sample review — to be replaced with real customer feedback",
+      testimonial3Text: "The diet plans and herbal remedies changed my life. Feeling healthier and more energetic every day. Thank you Kayakalp team!",
+      testimonial3Name: "Arun Kumar",
+      testimonial3Place: "Lucknow, India",
+      testimonial3Tag: "Sample review — to be replaced with real customer feedback",
+      faqQ1: "How long do results take?",
+      faqA1: "Every person's body is different, so results may vary. Follow a balanced diet, maintain a regular routine, and adopt healthy habits for better overall well-being.",
+      faqQ2: "Are these Ayurvedic remedies safe?",
+      faqA2: "Every person's health condition is different. Before using any Ayurvedic remedy or ingredient, make sure you have proper information about it. Consult a qualified doctor or Ayurvedic expert when needed."
     },
     // About
     about: {
@@ -584,9 +600,24 @@ const translations = {
       blogTitle: "ब्लॉग से नवीनतम",
       faqTitle: "अक्सर पूछे जाने वाले प्रश्न",
       contactTitle: "संपर्क करें",
-      contactDesc: "किसी प्रश्न के लिए? हमसे संपर्क करें।"
+      contactDesc: "किसी प्रश्न के लिए? हमसे संपर्क करें।",
+      testimonial1Text: "वजन घटाने के लिए उत्कृष्ट आयुर्वेदिक उपचार। सरल देशी नुस्खे जो बिना किसी दुष्प्रभाव के वास्तव में काम करते हैं। कायाकल्प की अत्यधिक सलाह देते हैं!",
+      testimonial1Name: "रमेश शर्मा",
+      testimonial1Place: "दिल्ली, भारत",
+      testimonial1Tag: "नमूना समीक्षा — वास्तविक ग्राहक प्रतिक्रिया से बदला जाएगा",
+      testimonial2Text: "प्राकृतिक वजन बढ़ाने के मार्गदर्शन के लिए सर्वोत्तम स्थान। गर्म दूध के साथ अश्वगंधा ने मेरे लिए चमत्कार किया। वास्तव में प्रामाणिक आयुर्वेदिक ज्ञान!",
+      testimonial2Name: "सुनिता पटेल",
+      testimonial2Place: "पुणे, भारत",
+      testimonial2Tag: "नमूना समीक्षा — वास्तविक ग्राहक प्रतिक्रिया से बदला जाएगा",
+      testimonial3Text: "आहार योजनाओं और हर्बल उपचार ने मेरे जीवन को बदल दिया। हर दिन अधिक स्वस्थ और ऊर्जावान महसूस कर रहा हूं। धन्यवाद कायाकल्प टीम!",
+      testimonial3Name: "अरुण कुमार",
+      testimonial3Place: "लखनऊ, भारत",
+      testimonial3Tag: "नमूना समीक्षा — वास्तविक ग्राहक प्रतिक्रिया से बदला जाएगा",
+      faqQ1: "परिणाम दिखने में कितना समय लगता है?",
+      faqA1: "हर व्यक्ति का शरीर अलग होता है, इसलिए परिणाम भी अलग-अलग हो सकते हैं। संतुलित आहार, नियमित दिनचर्या और सही स्वास्थ्य देखभाल अपनाकर बेहतर जीवनशैली की ओर कदम बढ़ाएँ।",
+      faqQ2: "क्या ये आयुर्वेदिक नुस्खे सुरक्षित हैं?",
+      faqA2: "हर व्यक्ति की स्वास्थ्य स्थिति अलग होती है। इसलिए किसी भी आयुर्वेदिक नुस्खे या सामग्री का उपयोग करने से पहले उसकी सही जानकारी जरूर लें। जरूरत पड़ने पर योग्य डॉक्टर या आयुर्वेदिक विशेषज्ञ से सलाह लें।"
     },
-    // About
     about: {
       title: "कायाकल्प के बारे में",
       hero: "हमारी कहानी",
